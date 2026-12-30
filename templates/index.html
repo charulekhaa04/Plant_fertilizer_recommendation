@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fertilizer Recommendation</title>
+    <style>
+        /* Import Google Font */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url('static/images/plant.jpg') no-repeat center center/cover;
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            flex-direction: column;
+        }
+
+        nav {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+        }
+
+        nav h1 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            background: #ff4b2b;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: 0.3s;
+            padding-right:80px;
+            width: 50px;
+        }
+
+        nav a:hover {
+            background: #e63e1b;
+        }
+
+        .container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    margin-top: 100px; /* Increased margin to push it below the navbar */
+}
+
+
+        h2 {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            font-weight: 600;
+            margin: 10px 0 5px;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            background: #28a745;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>Fertilizer Recommendation System</h1>
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <div class="container">
+        <h2>Enter Soil and Environmental Details</h2>
+        <form action="/recommend_fertilizer" method="post">
+            <label for="ph_level">pH Level:</label>
+            <input type="number" step="0.1" name="ph_level" required>
+
+            <label for="moisture">Moisture (%):</label>
+            <input type="number" name="moisture" required>
+
+            <label for="nitrogen">Nitrogen Level:</label>
+            <input type="number" name="nitrogen" required>
+
+            <label for="phosphorus">Phosphorus Level:</label>
+            <input type="number" name="phosphorus" required>
+
+            <label for="potassium">Potassium Level:</label>
+            <input type="number" name="potassium" required>
+
+            <label for="temperature">Temperature (°C):</label>
+            <input type="number" name="temperature" required>
+
+            <label for="humidity">Humidity (%):</label>
+            <input type="number" name="humidity" required>
+
+            <label for="light_intensity">Light Intensity (lux):</label>
+            <input type="number" name="light_intensity" required>
+
+            <label for="rainfall">Rainfall (mm):</label>
+            <input type="number" name="rainfall" required>
+
+            <label for="crop_type">Crop Type:</label>
+            <input type="text" name="crop_type" required>
+
+            <label for="soil_type">Soil Type:</label>
+            <input type="text" name="soil_type" required>
+
+            <button type="submit">Get Recommendation</button>
+        </form>
+    </div>
+</body>
+</html>
